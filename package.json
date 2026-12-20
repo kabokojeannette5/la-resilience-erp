@@ -1,0 +1,16 @@
+{
+  "name": "la-resilience-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ERP commercial PWA pour LA RÉSILIENCE",
+  "scripts": {
+    "dev": "wrangler dev --config backend/wrangler.toml",
+    "deploy": "wrangler deploy --config backend/wrangler.toml",
+    "db:migrate:local": "wrangler d1 execute la-resilience-db --local --file=database/schema.sql --config backend/wrangler.toml",
+    "db:migrate:remote": "wrangler d1 execute la-resilience-db --remote --file=database/schema.sql --config backend/wrangler.toml",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
