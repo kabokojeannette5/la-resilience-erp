@@ -5,4 +5,4 @@ compatibility_date = "2026-12-21"
 [[d1_databases]]
 binding = "DB"
 database_name = "la-resilience-db"
-database_id = "REMPLACER_PAR_ID_D1"
+database_id = "06475c7a-ce32-4179-8214-b232b317569e"
