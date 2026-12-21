@@ -1,35 +1,32 @@
-# LA RÉSILIENCE ERP
+# LA RÉSILIENCE ERP — V1.0
 
-Squelette technique initial — PWA multi-utilisateurs, API Cloudflare Workers, Cloudflare D1 et stockage local IndexedDB.
+Base de reconstruction du système ERP/PWA.
 
-## Prérequis
-- Node.js 20+
-- npm
-- Compte Cloudflare
-- Dépôt GitHub `la-resilience-erp`
+## Fonctionnalités préparées
+- PWA installable (manifest + service worker).
+- Authentification individuelle via API Worker.
+- Espace commercial partagé entre utilisateurs autorisés.
+- Caisse principale et attribution de chaque opération au caissier.
+- Enregistrement local des ventes hors connexion, avec file de synchronisation.
+- Base Cloudflare D1 et journal des opérations.
 
 ## Structure
-- `frontend/` : PWA statique
-- `backend/` : API Worker
-- `database/` : schéma et migrations D1
-- `tests/` : premiers tests de validation
+- `frontend/` : interface PWA.
+- `backend/` : Cloudflare Worker API.
+- `database/` : schéma D1.
+- `tests/` : notes de vérification.
 
-## Installation locale
-```bash
-npm install
-npm run dev
-```
-L'API Worker est lancée avec Wrangler. Pour servir le frontend en local, ouvrir `frontend/index.html` avec un serveur statique (par exemple `npx wrangler pages dev frontend` selon la configuration choisie).
+## Déploiement
+1. Créer une base D1 Cloudflare.
+2. Exécuter `database/schema.sql` dans cette base.
+3. Dans `backend/wrangler.toml`, remplacer `database_id` par l'identifiant réel de la base.
+4. Déployer le Worker depuis le dossier `backend/` avec Wrangler.
+5. Publier le contenu de `frontend/` sur un hébergement HTTPS (par exemple Cloudflare Pages).
+6. Modifier `frontend/app.js` : `API_BASE` doit pointer vers l'URL réelle du Worker.
 
-## Configuration Cloudflare
-1. Créer une base D1 nommée `la-resilience-db`.
-2. Récupérer son `database_id`.
-3. Remplacer `REPLACE_WITH_D1_DATABASE_ID` dans `backend/wrangler.toml`.
-4. Définir un secret `SESSION_SECRET` avec `npx wrangler secret put SESSION_SECRET`.
-5. Appliquer le schéma : `npm run db:migrate:local`, puis `npm run db:migrate:remote`.
-6. Déployer l'API : `npm run deploy`.
+## Première utilisation
+Le système ne crée volontairement aucun compte administrateur avec un mot de passe par défaut.
+La création du premier compte propriétaire doit être réalisée par une procédure d'initialisation sécurisée côté serveur avant mise en service. Ne mettez jamais un mot de passe dans GitHub.
 
-## Important — état du squelette
-Ce dépôt constitue une fondation de développement, pas encore une application prête pour la production. L'initialisation sécurisée du premier propriétaire, la gestion complète des sessions, les modules commerciaux, les contrôles d'accès détaillés et la synchronisation robuste devront être développés et testés avant utilisation avec de l'argent ou du stock réel.
-
-Ne jamais publier de mots de passe, secrets, jetons ou identifiants de base de données dans Git.
+## Important
+Cette archive est une fondation technique V1.0, pas encore un ERP prêt pour la production. Avant d'utiliser de l'argent ou des stocks réels, il faut compléter et tester la création du premier propriétaire, les rôles/permissions, les achats, dépenses, inventaires, clôtures de caisse, sauvegardes et les règles de synchronisation.
