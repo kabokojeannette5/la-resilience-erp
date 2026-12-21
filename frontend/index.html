@@ -1,1 +1,36 @@
-
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173d35">
+  <title>LA RÉSILIENCE ERP</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>LA RÉSILIENCE</h1><p>Gestion commerciale</p></header>
+<main>
+  <section id="login-panel" class="panel">
+    <h2>Connexion</h2>
+    <label>Identifiant<input id="username" autocomplete="username"></label>
+    <label>Mot de passe<input id="password" type="password" autocomplete="current-password"></label>
+    <button id="login">Se connecter</button>
+    <p id="login-message" role="status"></p>
+  </section>
+  <section id="app-panel" class="panel" hidden>
+    <div class="topline"><h2>Tableau de bord</h2><button id="logout" class="secondary">Déconnexion</button></div>
+    <p id="session-info"></p>
+    <h3>Vente rapide</h3>
+    <label>Montant total (FC)<input id="sale-total" type="number" min="1" step="1"></label>
+    <label>Remarque<textarea id="sale-note" rows="2"></textarea></label>
+    <button id="save-sale">Enregistrer la vente</button>
+    <p id="sale-message" role="status"></p>
+    <h3>Synchronisation</h3><p id="sync-status">En attente</p>
+    <button id="sync-now" class="secondary">Synchroniser les ventes en attente</button>
+    <h3>Ventes en attente sur cet appareil</h3><ul id="pending-list"></ul>
+  </section>
+</main>
+<footer><small>LA RÉSILIENCE ERP — version de fondation</small></footer>
+<script src="app.js"></script>
+</body></html>

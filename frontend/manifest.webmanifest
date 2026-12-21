@@ -1,0 +1,9 @@
+{
+  "name": "LA RÉSILIENCE ERP",
+  "short_name": "Résilience ERP",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f4",
+  "theme_color": "#173d35",
+  "lang": "fr"
+}
